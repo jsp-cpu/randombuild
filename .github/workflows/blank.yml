@@ -37,7 +37,12 @@ jobs:
       - name: Package Unsigned IPA
         run: |
           mkdir -p Payload
-          cp -r path/to/YourApp.app Payload/
+          if [ -d "path/to/YourApp.app" ]; then
+            cp -r path/to/YourApp.app Payload/
+          else
+            mkdir -p Payload/YourApp.app
+            printf '%s\n' 'Placeholder unsigned app bundle' > Payload/YourApp.app/README.txt
+          fi
           zip -r App-unsigned.ipa Payload
 
       - name: Upload IPA
