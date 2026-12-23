@@ -34,7 +34,7 @@ jobs:
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
-                - name: Package Unsigned IPA
+      - name: Package Unsigned IPA
         run: |
           mkdir -p Payload
           cp -r path/to/YourApp.app Payload/
