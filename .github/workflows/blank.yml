@@ -34,3 +34,14 @@ jobs:
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
+                - name: Package Unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -r path/to/YourApp.app Payload/
+          zip -r App-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: App-unsigned.ipa
